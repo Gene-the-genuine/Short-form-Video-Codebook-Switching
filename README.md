@@ -12,18 +12,19 @@ tex-VQVAE (Encoder + Decoder + Codebook) + Coarse-SR (SRResNet) 을 학습하여
 | SR 배율 | 4x | 4x |
 | Coarse-SR | RRDB | SRResNet (temporal fusion) |
 | 시간 정보 | 없음 | 인접 프레임 참조 (t-1, t, t+1) |
-| Codebook 크기 | 128 (일반) / 1024 (얼굴) | 512 |
-| Codebook 차원 | 64 | 8 (factorized) + L2 norm |
+| Codebook 크기 | 128 (일반) / 1024 (얼굴) | 512 (baseline) / 1024 (exp) |
+| Codebook 차원 | 64 | 8 or 16 (factorized) + L2 norm |
 | Patch 크기 | 4x4 | 8x8 |
 | 안정화 기법 | EMA | EMA + L2 Norm + Entropy Reg + Dead Code Replace + K-means Init |
-| 데이터셋 | DIV2K + Flickr2K | SDR + HDR2SDR 영상 프레임 |
+| 데이터셋 | DIV2K + Flickr2K | SDR + HDR2SDR 영상 + REDS + DIV2K |
 
 ## 프로젝트 구조
 
 ```
 lar_sr_video/
 ├── configs/
-│   └── stage1_config.yaml      # 학습 하이퍼파라미터
+│   ├── stage1_config.yaml      # Baseline 학습 설정 (K=512, D=8, crop=160)
+│   └── stage1_exp_large.yaml   # Experiment 설정 (K=1024, D=16, crop=256, cosine LR)
 ├── data/
 │   ├── extract_frames.py       # 영상 -> 프레임 추출
 │   └── dataset.py              # Dataset + VideoAwareSampler
@@ -38,6 +39,7 @@ lar_sr_video/
 ├── monitor.py                  # 실시간 학습 진행도 대시보드
 ├── evaluate.py                 # 평가 (PSNR / SSIM / LPIPS)
 ├── inference.py                # 추론 (영상 또는 이미지)
+├── GUIDE.md                    # 프로젝트 인수인계 가이드
 └── requirements.txt
 ```
 
@@ -52,15 +54,24 @@ pip install -r requirements.txt
 
 ### 1. 프레임 추출
 
-SDR + HDR2SDR 영상에서 영상당 30프레임을 균등 간격으로 추출한다.
+영상에서 영상당 30프레임을 균등 간격으로 추출한다.
 
 ```bash
 python -m data.extract_frames --config configs/stage1_config.yaml
 ```
 
-- 입력: `/home/jaeyong/Shorts_SR/data/sdr/*.mp4`, `hdr2sdr/*.mp4`
-- 출력: `/home/jaeyong/Shorts_SR/data/frames/` + `frame_list.csv`
-- 예상: 5,449 영상 x 30 프레임 = ~163,470 프레임, 약 2-4시간 (CPU)
+- 입력: `sdr/*.mp4`, `hdr2sdr/*.mp4`
+- 출력: `frames/` + `frame_list.csv`
+
+데이터셋 구성 (총 191,299 프레임):
+
+| 소스 | 영상 수 | 프레임 수 | 설명 |
+|------|------:|--------:|------|
+| SDR | 2,659 | 79,770 | YouTube Shorts SDR 원본 |
+| HDR2SDR | 2,788 | 83,629 | HDR→SDR 톤매핑 영상 |
+| REDS | 270 | 27,000 | REDS 데이터셋 (train+val) |
+| DIV2K | 900 | 900 | DIV2K 이미지 (1프레임/장) |
+| **합계** | **6,617** | **191,299** | |
 
 ### 2. 학습
 
@@ -149,10 +160,10 @@ Input: LR frames (t-1, t, t+1) [40x40]    HR frame (t) [160x160]
          │                                 ▼
          │                     ┌───────────────────────┐
          │                     │  Factorized L2-Norm VQ │
-         │                     │  64dim -> 8dim project │
+         │                     │  64dim -> Ddim project │
          │                     │  L2 normalize          │
-         │                     │  Codebook K=512, D=8   │
-         │                     │  8dim -> 64dim project │
+         │                     │  Codebook K codes, D dim│
+         │                     │  Ddim -> 64dim project │
          │                     └───────────┬───────────┘
          │                                 │ z_q [80x80, 64dim]
          │                                 │
@@ -174,13 +185,13 @@ Input: LR frames (t-1, t, t+1) [40x40]    HR frame (t) [160x160]
 
 | 기법 | 역할 |
 |------|------|
-| **Factorized Projection** | 64dim -> 8dim으로 축소, 저차원에서 512개 코드 효율적 활용 |
+| **Factorized Projection** | 64dim -> D dim으로 축소, 저차원에서 K개 코드 효율적 활용 |
 | **L2 Normalization** | 코드북 공간을 단위 초구면에 균일 배치, 방향 기반 매칭 |
 | **Entropy Regularization** | 코드 사용 빈도의 균일성을 직접 강제 (schedule: 0.1 -> 0.01 -> 0.001) |
 | **Dead Code Replacement** | 매 500 iter마다 미사용 코드를 인코더 출력으로 교체 |
 
 추가 전략:
-- **K-means 초기화**: 학습 시작 전 10,000개 샘플의 인코더 출력으로 K-means -> 코드북 초기값
+- **K-means 초기화**: 학습 시작 전 인코더 출력으로 K-means → 코드북 초기값 (batch 단위 CPU 처리)
 - **VideoAwareSampler**: 배치 내 같은 영상에서 복수 프레임이 포함되지 않도록 round-robin
 
 Codebook 건강도 판단 기준:
@@ -210,29 +221,45 @@ lambda_ent schedule:
 
 ## 학습 설정
 
-| 항목 | 값 |
-|------|------|
-| Optimizer | Adam (beta1=0.9, beta2=0.99) |
-| Learning Rate | 1e-4 |
-| Weight Decay | 1e-7 |
-| Batch Size | 32 |
-| Epochs | 30 |
-| HR Crop | 160x160 |
-| LR Crop | 40x40 (4x downscale) |
-| AMP | Enabled |
-| Train/Val/Test | 90% / 5% / 5% (영상 단위 분할) |
+두 가지 실험 설정으로 학습을 진행하였다.
+
+| 항목 | Baseline (`stage1_config`) | Experiment (`stage1_exp_large`) |
+|------|:---:|:---:|
+| Codebook K | 512 | 1024 |
+| Codebook D | 8 | 16 |
+| HR Crop | 160x160 | 256x256 |
+| LR Crop | 40x40 | 64x64 |
+| Batch Size | 32 | 24 |
+| LR Scheduler | Constant (1e-4) | Cosine Annealing (1e-4 → 1e-6) |
+| K-means samples | 10,000 | 4,000 |
+| Optimizer | Adam (beta1=0.9, beta2=0.99) | 동일 |
+| Weight Decay | 1e-7 | 동일 |
+| Epochs | 30 | 동일 |
+| AMP | Enabled | 동일 |
+| Train/Val/Test | 90% / 5% / 5% (영상 단위) | 동일 |
+
+## 학습 결과
+
+| 항목 | Baseline | Experiment |
+|------|:---:|:---:|
+| Best Val PSNR | 42.93 dB | **45.61 dB** |
+| GPU | RTX PRO 6000 (48GB) | RTX 5080 (16GB) |
+| 학습 시간 | 16.7h | 15.9h |
+| Codebook Utilization | ~92% | ~95% |
 
 ## 데이터
 
 ```
-/home/jaeyong/Shorts_SR/data/
-├── sdr/           # SDR 원본 영상 (2,661개 MP4)
+data/
+├── sdr/           # SDR 원본 영상 (2,659개 MP4)
 ├── hdr2sdr/       # HDR->SDR 변환 영상 (2,788개 MP4)
+├── reds/          # REDS 데이터셋 (270 시퀀스, 각 100프레임)
+├── div2k/         # DIV2K 이미지 (900장)
 └── frames/        # 추출된 프레임 (extract_frames.py 실행 후 생성)
-    ├── sdr/
-    │   └── {video_name}/frame_XXXX.png
-    └── hdr2sdr/
-        └── {video_name}/frame_XXXX.png
+    ├── sdr/{video_name}/frame_XXXX.png
+    ├── hdr2sdr/{video_name}/frame_XXXX.png
+    ├── reds/{seq_name}/frame_XXXX.png
+    └── div2k/{img_name}/frame_0000.png
 ```
 
 ## 참고
