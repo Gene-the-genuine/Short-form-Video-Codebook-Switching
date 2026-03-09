@@ -1,0 +1,783 @@
+{
+  "status": "completed",
+  "start_time": "2026-03-07T16:53:59.295557",
+  "epoch": 30,
+  "total_epochs": 30,
+  "global_step": 80970,
+  "total_iters_per_epoch": 2699,
+  "best_val_psnr": 42.9314,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "time": 1788.9174208641052,
+      "losses": {
+        "recon": 0.023376521163748762,
+        "coarse": 0.030965227175817286,
+        "commit": 0.000490542284450172,
+        "entropy": 0.9296166672446896,
+        "total": 0.14779395897461778
+      },
+      "codebook": {
+        "perplexity": 231.0262,
+        "utilization": 0.9365,
+        "top10_dominance": 0.2171,
+        "dead_codes": 32.5365,
+        "entropy": 5.3087
+      },
+      "val": {
+        "val/recon_loss": 0.0125,
+        "val/coarse_loss": 0.0211,
+        "val/psnr": 34.4821,
+        "val/psnr_coarse": 28.3727
+      },
+      "warnings": [
+        "WARNING:  top10_dominance=21.7% (>20%)"
+      ]
+    },
+    {
+      "epoch": 2,
+      "time": 1782.7149698734283,
+      "losses": {
+        "recon": 0.010493676781325859,
+        "coarse": 0.01932557451318937,
+        "commit": 0.0003496042517279201,
+        "entropy": 0.45502237604034523,
+        "total": 0.07567109376545436
+      },
+      "codebook": {
+        "perplexity": 326.8919,
+        "utilization": 1.0,
+        "top10_dominance": 0.1357,
+        "dead_codes": 0.0148,
+        "entropy": 5.7833
+      },
+      "val": {
+        "val/recon_loss": 0.0083,
+        "val/coarse_loss": 0.018,
+        "val/psnr": 37.2705,
+        "val/psnr_coarse": 29.4025
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 3,
+      "time": 1784.936273097992,
+      "losses": {
+        "recon": 0.008920909336893348,
+        "coarse": 0.017693582176195998,
+        "commit": 0.0003329409584017431,
+        "entropy": 0.41876994278219815,
+        "total": 0.06882442749840721
+      },
+      "codebook": {
+        "perplexity": 338.761,
+        "utilization": 1.0,
+        "top10_dominance": 0.1265,
+        "dead_codes": 0.0026,
+        "entropy": 5.8196
+      },
+      "val": {
+        "val/recon_loss": 0.0072,
+        "val/coarse_loss": 0.0169,
+        "val/psnr": 38.6315,
+        "val/psnr_coarse": 29.9762
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 4,
+      "time": 1781.5673615932465,
+      "losses": {
+        "recon": 0.008306760767425772,
+        "coarse": 0.01691556031111436,
+        "commit": 0.00033078269023738424,
+        "entropy": 0.40410094969623306,
+        "total": 0.06596319945670578
+      },
+      "codebook": {
+        "perplexity": 343.7693,
+        "utilization": 1.0,
+        "top10_dominance": 0.1217,
+        "dead_codes": 0.0007,
+        "entropy": 5.8342
+      },
+      "val": {
+        "val/recon_loss": 0.0066,
+        "val/coarse_loss": 0.0163,
+        "val/psnr": 39.2667,
+        "val/psnr_coarse": 30.3522
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 5,
+      "time": 1784.2487480640411,
+      "losses": {
+        "recon": 0.007758536966115225,
+        "coarse": 0.01631736711789752,
+        "commit": 0.00032991552618896384,
+        "entropy": 0.3862492756385987,
+        "total": 0.06303074791690692
+      },
+      "codebook": {
+        "perplexity": 349.8931,
+        "utilization": 1.0,
+        "top10_dominance": 0.1165,
+        "dead_codes": 0.0,
+        "entropy": 5.8521
+      },
+      "val": {
+        "val/recon_loss": 0.0097,
+        "val/coarse_loss": 0.0169,
+        "val/psnr": 37.5426,
+        "val/psnr_coarse": 30.3969
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 6,
+      "time": 1785.6091477870941,
+      "losses": {
+        "recon": 0.007547683729512376,
+        "coarse": 0.015984878170353344,
+        "commit": 0.00032940642122358186,
+        "entropy": 0.3811493312133246,
+        "total": 0.061976902086112444
+      },
+      "codebook": {
+        "perplexity": 351.6864,
+        "utilization": 1.0,
+        "top10_dominance": 0.1143,
+        "dead_codes": 0.0004,
+        "entropy": 5.8572
+      },
+      "val": {
+        "val/recon_loss": 0.0065,
+        "val/coarse_loss": 0.0156,
+        "val/psnr": 39.4802,
+        "val/psnr_coarse": 30.7538
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 7,
+      "time": 1782.810166835785,
+      "losses": {
+        "recon": 0.0072315813935244135,
+        "coarse": 0.015584285121180584,
+        "commit": 0.00032817816836072774,
+        "entropy": 0.37976456112488854,
+        "total": 0.06112050147062542
+      },
+      "codebook": {
+        "perplexity": 352.1355,
+        "utilization": 1.0,
+        "top10_dominance": 0.1129,
+        "dead_codes": 0.0007,
+        "entropy": 5.8586
+      },
+      "val": {
+        "val/recon_loss": 0.0056,
+        "val/coarse_loss": 0.0153,
+        "val/psnr": 40.4742,
+        "val/psnr_coarse": 30.8972
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 8,
+      "time": 1781.1526508331299,
+      "losses": {
+        "recon": 0.006901842740748427,
+        "coarse": 0.015312425863300045,
+        "commit": 0.00032834890685014896,
+        "entropy": 0.3762241125371819,
+        "total": 0.060165029459416576
+      },
+      "codebook": {
+        "perplexity": 353.537,
+        "utilization": 1.0,
+        "top10_dominance": 0.1109,
+        "dead_codes": 0.0004,
+        "entropy": 5.8621
+      },
+      "val": {
+        "val/recon_loss": 0.0063,
+        "val/coarse_loss": 0.0152,
+        "val/psnr": 40.158,
+        "val/psnr_coarse": 31.0178
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 9,
+      "time": 1783.467779159546,
+      "losses": {
+        "recon": 0.006672272272684058,
+        "coarse": 0.015091005094396313,
+        "commit": 0.00032936405818830906,
+        "entropy": 0.37596947054105057,
+        "total": 0.05968958916223328
+      },
+      "codebook": {
+        "perplexity": 353.7003,
+        "utilization": 1.0,
+        "top10_dominance": 0.1098,
+        "dead_codes": 0.0,
+        "entropy": 5.8624
+      },
+      "val": {
+        "val/recon_loss": 0.0072,
+        "val/coarse_loss": 0.0154,
+        "val/psnr": 39.4173,
+        "val/psnr_coarse": 30.9895
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 10,
+      "time": 1787.8160936832428,
+      "losses": {
+        "recon": 0.006601500817481049,
+        "coarse": 0.01498275480628919,
+        "commit": 0.0003296920309952112,
+        "entropy": 0.3796336937940046,
+        "total": 0.059877317727285655
+      },
+      "codebook": {
+        "perplexity": 352.4076,
+        "utilization": 1.0,
+        "top10_dominance": 0.1101,
+        "dead_codes": 0.0007,
+        "entropy": 5.8587
+      },
+      "val": {
+        "val/recon_loss": 0.0069,
+        "val/coarse_loss": 0.0151,
+        "val/psnr": 39.8529,
+        "val/psnr_coarse": 31.2442
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 11,
+      "time": 1782.870288848877,
+      "losses": {
+        "recon": 0.006282704048049879,
+        "coarse": 0.014832598743142465,
+        "commit": 0.0003343355950381225,
+        "entropy": 0.37758001586868833,
+        "total": 0.05920764070008366
+      },
+      "codebook": {
+        "perplexity": 353.2239,
+        "utilization": 1.0,
+        "top10_dominance": 0.1082,
+        "dead_codes": 0.0004,
+        "entropy": 5.8607
+      },
+      "val": {
+        "val/recon_loss": 0.0077,
+        "val/coarse_loss": 0.0153,
+        "val/psnr": 39.2403,
+        "val/psnr_coarse": 31.1066
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 12,
+      "time": 1784.1530621051788,
+      "losses": {
+        "recon": 0.006186378320417511,
+        "coarse": 0.014698335768053844,
+        "commit": 0.00033556777935508925,
+        "entropy": 0.3810151058817493,
+        "total": 0.059321793168231086
+      },
+      "codebook": {
+        "perplexity": 352.1205,
+        "utilization": 1.0,
+        "top10_dominance": 0.1084,
+        "dead_codes": 0.0,
+        "entropy": 5.8573
+      },
+      "val": {
+        "val/recon_loss": 0.0056,
+        "val/coarse_loss": 0.0149,
+        "val/psnr": 40.8622,
+        "val/psnr_coarse": 31.173
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 13,
+      "time": 1785.8524007797241,
+      "losses": {
+        "recon": 0.006078002189202203,
+        "coarse": 0.014620042433627516,
+        "commit": 0.0003343817769240439,
+        "entropy": 0.38274428878902905,
+        "total": 0.02485986921222685
+      },
+      "codebook": {
+        "perplexity": 351.5387,
+        "utilization": 1.0,
+        "top10_dominance": 0.1084,
+        "dead_codes": 0.0,
+        "entropy": 5.8556
+      },
+      "val": {
+        "val/recon_loss": 0.0056,
+        "val/coarse_loss": 0.0144,
+        "val/psnr": 40.9266,
+        "val/psnr_coarse": 31.3927
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 14,
+      "time": 1788.1124792099,
+      "losses": {
+        "recon": 0.0059450540034961,
+        "coarse": 0.01449374138595341,
+        "commit": 0.0003307718079604095,
+        "entropy": 0.38668002442723515,
+        "total": 0.02463636735316867
+      },
+      "codebook": {
+        "perplexity": 350.2872,
+        "utilization": 1.0,
+        "top10_dominance": 0.1084,
+        "dead_codes": 0.0,
+        "entropy": 5.8516
+      },
+      "val": {
+        "val/recon_loss": 0.006,
+        "val/coarse_loss": 0.0146,
+        "val/psnr": 40.8133,
+        "val/psnr_coarse": 31.3972
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 15,
+      "time": 1784.1241056919098,
+      "losses": {
+        "recon": 0.005742299091743761,
+        "coarse": 0.014380470541433168,
+        "commit": 0.000329393980010011,
+        "entropy": 0.3892341253712425,
+        "total": 0.0243445047725678
+      },
+      "codebook": {
+        "perplexity": 349.4456,
+        "utilization": 1.0,
+        "top10_dominance": 0.1082,
+        "dead_codes": 0.0004,
+        "entropy": 5.8491
+      },
+      "val": {
+        "val/recon_loss": 0.0052,
+        "val/coarse_loss": 0.0146,
+        "val/psnr": 41.4166,
+        "val/psnr_coarse": 31.309
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 16,
+      "time": 1782.0752770900726,
+      "losses": {
+        "recon": 0.005660180976733748,
+        "coarse": 0.014309719103454395,
+        "commit": 0.000325711815156113,
+        "entropy": 0.3952026589793954,
+        "total": 0.024247638395359095
+      },
+      "codebook": {
+        "perplexity": 347.3835,
+        "utilization": 1.0,
+        "top10_dominance": 0.108,
+        "dead_codes": 0.0,
+        "entropy": 5.8431
+      },
+      "val": {
+        "val/recon_loss": 0.0054,
+        "val/coarse_loss": 0.0144,
+        "val/psnr": 41.3832,
+        "val/psnr_coarse": 31.354
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 17,
+      "time": 1778.5152592658997,
+      "losses": {
+        "recon": 0.005574767586591206,
+        "coarse": 0.014243825112937744,
+        "commit": 0.00032225592686353365,
+        "entropy": 0.4066566094154338,
+        "total": 0.02420741462788126
+      },
+      "codebook": {
+        "perplexity": 343.6758,
+        "utilization": 1.0,
+        "top10_dominance": 0.1085,
+        "dead_codes": 0.0,
+        "entropy": 5.8317
+      },
+      "val": {
+        "val/recon_loss": 0.0049,
+        "val/coarse_loss": 0.0144,
+        "val/psnr": 41.8437,
+        "val/psnr_coarse": 31.4544
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 18,
+      "time": 1779.6937899589539,
+      "losses": {
+        "recon": 0.00552816196162255,
+        "coarse": 0.01418266196505047,
+        "commit": 0.0003184242568996042,
+        "entropy": 0.414005578823026,
+        "total": 0.024169303872251607
+      },
+      "codebook": {
+        "perplexity": 341.3183,
+        "utilization": 1.0,
+        "top10_dominance": 0.1092,
+        "dead_codes": 0.0,
+        "entropy": 5.8243
+      },
+      "val": {
+        "val/recon_loss": 0.0066,
+        "val/coarse_loss": 0.0147,
+        "val/psnr": 40.4218,
+        "val/psnr_coarse": 31.3952
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 19,
+      "time": 1785.322817325592,
+      "losses": {
+        "recon": 0.005495645911299953,
+        "coarse": 0.014150788024635161,
+        "commit": 0.0003161483485993635,
+        "entropy": 0.41998388520785285,
+        "total": 0.024162421074066836
+      },
+      "codebook": {
+        "perplexity": 339.3847,
+        "utilization": 1.0,
+        "top10_dominance": 0.1098,
+        "dead_codes": 0.0,
+        "entropy": 5.8183
+      },
+      "val": {
+        "val/recon_loss": 0.0047,
+        "val/coarse_loss": 0.0139,
+        "val/psnr": 42.3529,
+        "val/psnr_coarse": 31.7441
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 20,
+      "time": 1786.0071260929108,
+      "losses": {
+        "recon": 0.005329512339706452,
+        "coarse": 0.014045590858819552,
+        "commit": 0.00031700488794887444,
+        "entropy": 0.4211194459576658,
+        "total": 0.02390330246808066
+      },
+      "codebook": {
+        "perplexity": 339.0594,
+        "utilization": 1.0,
+        "top10_dominance": 0.1092,
+        "dead_codes": 0.0,
+        "entropy": 5.8172
+      },
+      "val": {
+        "val/recon_loss": 0.0045,
+        "val/coarse_loss": 0.0141,
+        "val/psnr": 42.3895,
+        "val/psnr_coarse": 31.5867
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 21,
+      "time": 1780.9731686115265,
+      "losses": {
+        "recon": 0.005349185163253196,
+        "coarse": 0.013997874645051823,
+        "commit": 0.0003132098023786592,
+        "entropy": 0.4303905514268002,
+        "total": 0.023964175029004577
+      },
+      "codebook": {
+        "perplexity": 336.0989,
+        "utilization": 1.0,
+        "top10_dominance": 0.1099,
+        "dead_codes": 0.0,
+        "entropy": 5.8079
+      },
+      "val": {
+        "val/recon_loss": 0.0044,
+        "val/coarse_loss": 0.0139,
+        "val/psnr": 42.5181,
+        "val/psnr_coarse": 31.6368
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 22,
+      "time": 1783.987920999527,
+      "losses": {
+        "recon": 0.005232830519041598,
+        "coarse": 0.013950855540206208,
+        "commit": 0.0003113137397778135,
+        "entropy": 0.43359432188658065,
+        "total": 0.023830942935184358
+      },
+      "codebook": {
+        "perplexity": 335.0505,
+        "utilization": 1.0,
+        "top10_dominance": 0.1099,
+        "dead_codes": 0.0004,
+        "entropy": 5.8047
+      },
+      "val": {
+        "val/recon_loss": 0.0043,
+        "val/coarse_loss": 0.0139,
+        "val/psnr": 42.7969,
+        "val/psnr_coarse": 31.7713
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 23,
+      "time": 1785.5515253543854,
+      "losses": {
+        "recon": 0.005139739778760314,
+        "coarse": 0.013899449360490994,
+        "commit": 0.0003092742023018899,
+        "entropy": 0.44183411214827784,
+        "total": 0.023766804350558675
+      },
+      "codebook": {
+        "perplexity": 332.4146,
+        "utilization": 1.0,
+        "top10_dominance": 0.1106,
+        "dead_codes": 0.0,
+        "entropy": 5.7965
+      },
+      "val": {
+        "val/recon_loss": 0.0044,
+        "val/coarse_loss": 0.0138,
+        "val/psnr": 42.7249,
+        "val/psnr_coarse": 31.7699
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 24,
+      "time": 1783.533107995987,
+      "losses": {
+        "recon": 0.005192787223348891,
+        "coarse": 0.013862274168939138,
+        "commit": 0.00030480849843091124,
+        "entropy": 0.4506856217654646,
+        "total": 0.023866726011010222
+      },
+      "codebook": {
+        "perplexity": 329.6619,
+        "utilization": 1.0,
+        "top10_dominance": 0.1115,
+        "dead_codes": 0.0,
+        "entropy": 5.7876
+      },
+      "val": {
+        "val/recon_loss": 0.0043,
+        "val/coarse_loss": 0.0142,
+        "val/psnr": 42.7488,
+        "val/psnr_coarse": 31.6439
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 25,
+      "time": 1785.8735001087189,
+      "losses": {
+        "recon": 0.005120838366700084,
+        "coarse": 0.013889045340691221,
+        "commit": 0.0003055591450622595,
+        "entropy": 0.45303402038890817,
+        "total": 0.01976847689027376
+      },
+      "codebook": {
+        "perplexity": 329.0155,
+        "utilization": 1.0,
+        "top10_dominance": 0.1114,
+        "dead_codes": 0.0,
+        "entropy": 5.7853
+      },
+      "val": {
+        "val/recon_loss": 0.0043,
+        "val/coarse_loss": 0.0138,
+        "val/psnr": 42.7369,
+        "val/psnr_coarse": 31.6633
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 26,
+      "time": 1780.700758934021,
+      "losses": {
+        "recon": 0.005092420659078718,
+        "coarse": 0.013837981936164688,
+        "commit": 0.0003041575304617282,
+        "entropy": 0.4605468968719675,
+        "total": 0.01969510703628849
+      },
+      "codebook": {
+        "perplexity": 326.5511,
+        "utilization": 1.0,
+        "top10_dominance": 0.1127,
+        "dead_codes": 0.0,
+        "entropy": 5.7778
+      },
+      "val": {
+        "val/recon_loss": 0.0052,
+        "val/coarse_loss": 0.014,
+        "val/psnr": 42.0305,
+        "val/psnr_coarse": 31.7668
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 27,
+      "time": 1780.0639290809631,
+      "losses": {
+        "recon": 0.0049933021340868395,
+        "coarse": 0.01377832394582573,
+        "commit": 0.00030454733724093907,
+        "entropy": 0.4620284073085156,
+        "total": 0.019538201833721465
+      },
+      "codebook": {
+        "perplexity": 326.1977,
+        "utilization": 1.0,
+        "top10_dominance": 0.1121,
+        "dead_codes": 0.0007,
+        "entropy": 5.7763
+      },
+      "val": {
+        "val/recon_loss": 0.005,
+        "val/coarse_loss": 0.014,
+        "val/psnr": 42.1769,
+        "val/psnr_coarse": 31.8062
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 28,
+      "time": 1782.8097138404846,
+      "losses": {
+        "recon": 0.004936669546252972,
+        "coarse": 0.013738173658974406,
+        "commit": 0.00030258262803689714,
+        "entropy": 0.46733821184823315,
+        "total": 0.019444764058287496
+      },
+      "codebook": {
+        "perplexity": 324.5042,
+        "utilization": 1.0,
+        "top10_dominance": 0.1135,
+        "dead_codes": 0.0,
+        "entropy": 5.771
+      },
+      "val": {
+        "val/recon_loss": 0.0043,
+        "val/coarse_loss": 0.0137,
+        "val/psnr": 42.8467,
+        "val/psnr_coarse": 31.8884
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 29,
+      "time": 1786.2044064998627,
+      "losses": {
+        "recon": 0.004925953334807472,
+        "coarse": 0.013720435718376025,
+        "commit": 0.0003016365768698728,
+        "entropy": 0.47207041111819253,
+        "total": 0.019420096059628286
+      },
+      "codebook": {
+        "perplexity": 323.1119,
+        "utilization": 1.0,
+        "top10_dominance": 0.1138,
+        "dead_codes": 0.0,
+        "entropy": 5.7663
+      },
+      "val": {
+        "val/recon_loss": 0.0043,
+        "val/coarse_loss": 0.0137,
+        "val/psnr": 42.9314,
+        "val/psnr_coarse": 31.8362
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 30,
+      "time": 1783.2466819286346,
+      "losses": {
+        "recon": 0.004831914065603102,
+        "coarse": 0.013651922712997623,
+        "commit": 0.00030303911174560036,
+        "entropy": 0.47322050806945143,
+        "total": 0.019260096429285074
+      },
+      "codebook": {
+        "perplexity": 322.7826,
+        "utilization": 1.0,
+        "top10_dominance": 0.1139,
+        "dead_codes": 0.0,
+        "entropy": 5.7651
+      },
+      "val": {
+        "val/recon_loss": 0.0055,
+        "val/coarse_loss": 0.0139,
+        "val/psnr": 41.7154,
+        "val/psnr_coarse": 31.9054
+      },
+      "warnings": []
+    }
+  ],
+  "current_losses": {
+    "recon": 0.004831914065603102,
+    "coarse": 0.013651922712997623,
+    "commit": 0.00030303911174560036,
+    "entropy": 0.47322050806945143,
+    "total": 0.019260096429285074
+  },
+  "codebook_metrics": {
+    "perplexity": 322.7826,
+    "utilization": 1.0,
+    "top10_dominance": 0.1139,
+    "dead_codes": 0.0,
+    "entropy": 5.7651
+  },
+  "eta": "0s",
+  "warnings": [],
+  "codebook_size": 512,
+  "params": 4351438,
+  "device": "cuda",
+  "total_time": "16.7h"
+}
