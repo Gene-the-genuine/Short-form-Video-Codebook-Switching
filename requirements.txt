@@ -1,0 +1,10 @@
+torch>=2.0
+torchvision
+opencv-python
+Pillow
+numpy
+lpips
+tensorboard
+PyYAML
+tqdm
+scikit-learn

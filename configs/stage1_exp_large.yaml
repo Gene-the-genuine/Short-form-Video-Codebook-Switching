@@ -1,0 +1,76 @@
+# Experiment: Large Codebook + Large Context + Cosine LR
+# Compare against baseline (stage1_config.yaml: K=512, D=8, crop=160, constant LR)
+
+data:
+  sdr_video_dir: /home/jaeyong/Shorts_SR/data/sdr
+  hdr2sdr_video_dir: /home/jaeyong/Shorts_SR/data/hdr2sdr
+  frame_dir: /home/jaeyong/Shorts_SR/data/frames
+  frame_list_csv: /home/jaeyong/Shorts_SR/data/frame_list.csv
+  frames_per_video: 30
+  train_ratio: 0.90
+  val_ratio: 0.05
+  test_ratio: 0.05
+
+sr:
+  scale_factor: 4
+  hr_crop_size: 256
+  lr_crop_size: 64       # hr_crop_size / scale_factor
+
+model:
+  # Encoder
+  encoder_in_ch: 3
+  encoder_ch: 128
+  encoder_embed_dim: 64
+  encoder_n_res_blocks: 4
+
+  # Codebook (Large: 1024 codes, 16-dim factorized)
+  #   - 1024: LAR-SR 논문 face SR 수준. 비디오 다양성 충분히 커버
+  #   - 16D: 8D 대비 코드당 표현력 2배. L2-norm 공간에서도 충분한 분리도
+  codebook_size: 1024
+  codebook_dim: 16
+  embed_dim: 64
+  vq_decay: 0.99
+  commitment_cost: 0.25
+  dead_code_threshold: 2.0
+  dead_code_replace_freq: 500
+
+  # Decoder
+  decoder_ch: 128
+  decoder_n_res_blocks: 4
+
+  # Coarse-SR (SRResNet + temporal fusion)
+  coarse_sr_in_ch: 9
+  coarse_sr_n_feats: 64
+  coarse_sr_n_res_blocks: 16
+  coarse_sr_scale: 4
+
+training:
+  batch_size: 24
+  epochs: 30
+  lr: 1.0e-4
+  betas: [0.9, 0.99]
+  weight_decay: 1.0e-7
+  amp: true
+
+  # Cosine annealing LR scheduler
+  lr_scheduler: cosine
+  lr_min: 1.0e-6
+
+  # Entropy regularization schedule
+  entropy_loss_weight_init: 0.1
+  entropy_loss_weight_mid: 0.01
+  entropy_loss_weight_final: 0.001
+
+  # K-means init
+  kmeans_init: true
+  kmeans_n_samples: 4000
+
+  # Logging & checkpoints (isolated from baseline)
+  log_dir: /home/jaeyong/Shorts_SR/lar_sr_video/runs_exp_large
+  ckpt_dir: /home/jaeyong/Shorts_SR/lar_sr_video/checkpoints_exp_large
+  log_interval: 100
+  val_interval: 1
+  save_interval: 5
+
+eval:
+  metrics: [psnr, ssim, lpips]

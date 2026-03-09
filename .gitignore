@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+larsrvenv/
+srvenv/
+venv/
+.venv/
+
+# Checkpoints & logs (large binary files)
+checkpoints*/
+runs*/
+*.pt
+*.pth
+*.ckpt
+training_state.json
+train.log
+nohup.out
+
+# Data (frames, videos)
+/data/frames/
+/data/*.csv
+*.mp4
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

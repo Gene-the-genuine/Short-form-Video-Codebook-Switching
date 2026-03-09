@@ -1,0 +1,75 @@
+# Stage 1: tex-VQVAE + Coarse-SR Training Configuration
+
+data:
+  sdr_video_dir: /home/jaeyong/Shorts_SR/data/sdr
+  hdr2sdr_video_dir: /home/jaeyong/Shorts_SR/data/hdr2sdr
+  frame_dir: /home/jaeyong/Shorts_SR/data/frames
+  frame_list_csv: /home/jaeyong/Shorts_SR/data/frame_list.csv
+  frames_per_video: 30
+  train_ratio: 0.90
+  val_ratio: 0.05
+  test_ratio: 0.05
+
+sr:
+  scale_factor: 4
+  hr_crop_size: 160
+  lr_crop_size: 40       # hr_crop_size / scale_factor
+
+model:
+  # Encoder
+  encoder_in_ch: 3
+  encoder_ch: 128
+  encoder_embed_dim: 64
+  encoder_n_res_blocks: 4
+
+  # Codebook (Factorized L2-Norm VQ)
+  # 1024 → 512로 조정. 근거:
+  #   - 원본 논문: 일반 SR=128, 얼굴 SR=1024. 본 프로젝트는 일반 영상 SR
+  #   - 비디오 30fps 추출 → 높은 시간적 중복 → 유효 텍스처 다양성 제한
+  #   - 8D factorized space에서 512개면 코드간 평균 5.1° 분리 (충분)
+  #   - 512 = 원본 128의 4배, 비디오 다양성 반영 충분
+  #   - 학습 중 utilization >95% 지속 시 768로 상향 가능
+  codebook_size: 512
+  codebook_dim: 8         # factorized low dimension
+  embed_dim: 64
+  vq_decay: 0.99
+  commitment_cost: 0.25
+  dead_code_threshold: 2.0
+  dead_code_replace_freq: 500   # iterations
+
+  # Decoder
+  decoder_ch: 128
+  decoder_n_res_blocks: 4
+
+  # Coarse-SR (SRResNet + temporal fusion)
+  coarse_sr_in_ch: 9      # 3 frames x 3 channels
+  coarse_sr_n_feats: 64
+  coarse_sr_n_res_blocks: 16
+  coarse_sr_scale: 4
+
+training:
+  batch_size: 32
+  epochs: 30
+  lr: 1.0e-4
+  betas: [0.9, 0.99]
+  weight_decay: 1.0e-7
+  amp: true
+
+  # Entropy regularization schedule
+  entropy_loss_weight_init: 0.1
+  entropy_loss_weight_mid: 0.01    # after 40% of epochs
+  entropy_loss_weight_final: 0.001 # after 80% of epochs
+
+  # K-means init
+  kmeans_init: true
+  kmeans_n_samples: 10000
+
+  # Logging & checkpoints
+  log_dir: /home/jaeyong/Shorts_SR/lar_sr_video/runs
+  ckpt_dir: /home/jaeyong/Shorts_SR/lar_sr_video/checkpoints
+  log_interval: 100       # iterations
+  val_interval: 1         # epochs
+  save_interval: 5        # epochs
+
+eval:
+  metrics: [psnr, ssim, lpips]
