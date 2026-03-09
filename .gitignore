@@ -15,9 +15,12 @@ runs*/
 *.pt
 *.pth
 *.ckpt
-training_state.json
 train.log
 nohup.out
+
+# Allow results directory (training records)
+!results/
+!results/**
 
 # Data (frames, videos)
 /data/frames/
