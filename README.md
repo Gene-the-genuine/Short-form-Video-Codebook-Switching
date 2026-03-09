@@ -4,6 +4,16 @@ LAR-SR (CVPR 2022) 기반 Video Super-Resolution 학습 파이프라인.
 tex-VQVAE (Encoder + Decoder + Codebook) + Coarse-SR (SRResNet) 을 학습하여
 저해상도 영상 프레임으로부터 고해상도 프레임을 복원한다.
 
+## 브랜치 구조
+
+| 브랜치 | 내용 | Config | 핵심 결과 |
+|--------|------|--------|-----------|
+| `main` | 공통 코드 + 양쪽 config | - | - |
+| `server-baseline` | Baseline 실험 결과 | `stage1_config.yaml` | PSNR 42.93 dB (RTX PRO 6000) |
+| `pc-experiment` | Large 실험 결과 | `stage1_exp_large.yaml` | PSNR **45.61 dB** (RTX 5080) |
+
+각 브랜치의 `results/` 디렉토리에 `RESULTS.md`(결과 요약)와 `training_state.json`(전체 학습 이력)이 포함되어 있다.
+
 ## 원본 논문과의 차이
 
 | 항목 | LAR-SR (원본) | 본 프로젝트 |
