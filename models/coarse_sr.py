@@ -37,6 +37,7 @@ class CoarseSRNet(nn.Module):
             s //= 2
             n_upscale += 1
         self.upsample = nn.Sequential(*upsample_layers)
+        self._layers_per_stage = 3  # Conv + PixelShuffle + ReLU
 
         self.tail = nn.Conv2d(n_feats, out_ch, 3, padding=1)
 
@@ -47,3 +48,23 @@ class CoarseSRNet(nn.Module):
         h = h + res  # global skip connection
         h = self.upsample(h)
         return self.tail(h)
+
+    def forward_with_middle(self, x):
+        """Forward with x_middle feature tap for MoE pipeline.
+
+        x_middle = feature after first 2x PixelShuffle.
+        Same spatial resolution as VQ latent z (H/2 × W/2), 64ch.
+
+        Returns:
+            x_uped:   (B, 3, H, W)           — coarse SR output
+            x_middle: (B, n_feats, H/2, W/2) — intermediate feature
+        """
+        h = self.head(x)
+        res = self.res_blocks(h)
+        res = self.res_tail(res)
+        h = h + res
+        s = self._layers_per_stage
+        x_middle = self.upsample[:s](h)   # first 2x: (B, 64, H/2, W/2)
+        h = self.upsample[s:](x_middle)   # second 2x: (B, 64, H, W)
+        x_uped = self.tail(h)             # (B, 3, H, W)
+        return x_uped, x_middle
