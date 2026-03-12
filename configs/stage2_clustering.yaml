@@ -1,0 +1,75 @@
+# Stage 2 v2: Texture-Aware Image Clustering (anti-collapse)
+# Three-pronged fix: IDF weighting + augmentation consistency + video contrastive
+#
+# Usage:
+#   python train_stage2_clustering.py --config configs/stage2_clustering.yaml
+
+data:
+  frame_list_csv: /home/jaeyong/Shorts_SR/data/frame_list.csv
+  train_ratio: 0.90
+  val_ratio: 0.05
+
+sr:
+  scale_factor: 4
+  hr_crop_size: 256
+
+model:
+  # Frozen VQ codebook (from Stage 1 exp_large)
+  codebook_path: /home/jaeyong/Shorts_SR/lar_sr_video/checkpoints_exp_large/codebook_K1024_D16.npy
+
+  # IDF code weights: amplify rare texture codes, suppress common ones
+  #   Rare codes (C0, 342 codes): mean IDF = 0.748
+  #   Common codes (C1, 682 codes): mean IDF = 0.583
+  code_idf_weights_path: /home/jaeyong/Shorts_SR/lar_sr_video/checkpoints_exp_large/code_idf_weights.npy
+
+  # TextureAwareImageClustering
+  clustering:
+    code_dim: 16
+    n_codes: 1024
+    d_model: 64
+    n_heads: 4
+    window_size: 8
+    n_self_layers: 2
+    n_clusters: 16    # over-provisioned; inactive ones die naturally
+
+training:
+  batch_size: 128     # two views → 2x forward, ~20GB VRAM
+  num_workers: 0      # PreCachedHRDataset: data in RAM, no I/O needed
+  epochs: 80          # more epochs for contrastive learning convergence
+  lr: 3.0e-4
+  betas: [0.9, 0.99]
+  weight_decay: 1.0e-4
+  amp: true
+
+  # LR scheduler
+  lr_scheduler: cosine
+  lr_min: 1.0e-6
+
+  # Temperature annealing (tau)
+  #   High tau → soft assignment (exploration)
+  #   Low tau  → sharp assignment (commitment)
+  tau_max: 1.0
+  tau_min: 0.05
+  tau_schedule: cosine   # cosine decay over training
+
+  # Loss weights
+  #   L_total = L_sharpness + λ_util * L_utilization
+  #           + λ_aug  * L_consistency
+  #           + λ_vid  * L_contrastive
+  #
+  #   L_sharpness:    minimize per-image entropy → each image → 1 cluster
+  #   L_utilization:  maximize batch entropy → all clusters used
+  #   L_consistency:  symmetric KL(view1 || view2) → augmentation invariance
+  #   L_contrastive:  InfoNCE on codebook profiles → same video = similar profile
+  lambda_util: 1.0
+  lambda_aug: 2.0       # strong: augmentation consistency is critical signal
+  lambda_vid: 0.5       # moderate: video-level grouping as regularizer
+  vid_temperature: 0.1  # InfoNCE temperature
+
+  # Logging & checkpoints
+  log_dir: /home/jaeyong/Shorts_SR/lar_sr_video/runs_stage2_v2
+  ckpt_dir: /home/jaeyong/Shorts_SR/lar_sr_video/checkpoints_stage2_v2
+  cache_dir: /home/jaeyong/Shorts_SR/lar_sr_video/cache
+  log_interval: 50
+  val_interval: 1
+  save_interval: 10
