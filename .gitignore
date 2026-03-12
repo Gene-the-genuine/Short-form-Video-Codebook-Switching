@@ -16,7 +16,9 @@ runs*/
 *.pth
 *.ckpt
 train.log
+logs_*.log
 nohup.out
+*.npy
 
 # Allow results directory (training records)
 !results/
@@ -26,6 +28,14 @@ nohup.out
 /data/frames/
 /data/*.csv
 *.mp4
+
+# Large generated outputs (re-generatable)
+eval_results_exp/
+analysis/*.png
+cache/
+
+# External benchmark (large)
+benchmark/
 
 # IDE
 .vscode/
